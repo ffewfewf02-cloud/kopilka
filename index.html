@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Копилка на квартиру</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- ЛЕВАЯ КОЛОНКА: Управление и прогресс -->
+        <div class="card left-panel">
+            <h1>Цель: $<span id="goalDisplay">25000</span> <button id="editGoalBtn" class="icon-btn" title="Изменить цель">✏️</button></h1>
+            <p class="rate-info">Курс НБУ: 1 $ = <span id="rate">41.5</span> грн</p>
+            
+            <p class="main-stats">Накоплено: <span id="total">0</span> $ <br><small>(~<span id="totalUah">0</span> грн)</small></p>
+            <p>Прогресс: <span id="percent">0</span>%</p>
+
+            <div class="progress-container">
+                <div id="progressBar" class="progress-fill"></div>
+            </div>
+
+            <div class="forecast-box" id="forecastBox">
+                Добавь первое пополнение, чтобы увидеть прогноз даты покупки
+            </div>
+
+            <!-- Аналитика по источникам дохода -->
+            <div id="analyticsBox" class="analytics-box hidden">
+                <div class="analytics-title">Откуда пришли деньги:</div>
+                <div id="sourcesStats"></div>
+            </div>
+            
+            <input type="number" id="amount" placeholder="Сумма в ГРН (жми Enter или кнопку)">
+
+            <div class="presets">
+                <button class="preset-btn" data-uah="500">+500 ₴</button>
+                <button class="preset-btn" data-uah="1000">+1000 ₴</button>
+                <button class="preset-btn" data-uah="1500">+1500 ₴</button>
+                <button class="preset-btn" data-uah="2000">+2000 ₴</button>
+            </div>
+            
+            <div class="btn-group">
+                <button id="addBtn" class="green">Добавить (+)</button>
+                <button id="subBtn" class="red">Убрать (-)</button>
+            </div>
+        </div>
+
+        <!-- ПРАВАЯ КОЛОНКА: Постоянная таблица истории -->
+        <div class="card right-panel">
+            <div class="table-header">
+                <h2>История по дням</h2>
+                <span class="entries-count" id="entriesCount">0 записей</span>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>День / Дата</th>
+                            <th>Источник</th>
+                            <th>Сумма (грн)</th>
+                            <th>В долларах</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyList"></tbody>
+                </table>
+                <div id="emptyHistoryMsg" class="empty-msg">
+                    Пока записей нет. Добавь первую смену или подработку слева!
+                </div>
+            </div>
+            
+            <div class="bottom-actions">
+                <button id="exportBtn" class="export-btn">💾 Скачать бэкап</button>
+                <button id="clearBtn" class="clear-btn">🗑 Очистить всё</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Всплывающее меню выбора источника денег -->
+    <div id="sourceModal" class="modal hidden">
+        <div class="modal-content">
+            <h3 id="modalTitle">Откуда пришли деньги?</h3>
+            
+            <div class="source-tags">
+                <button class="tag-btn" data-source="Стройка">🧱 Стройка</button>
+                <button class="tag-btn" data-source="Фриланс">💻 Фриланс</button>
+                <button class="tag-btn" data-source="Подработка">⚡ Подработка</button>
+                <button class="tag-btn" data-source="Стипендия">🎓 Стипендия</button>
+            </div>
+
+            <input type="text" id="customSourceInput" placeholder="Или напиши свой вариант...">
+            
+            <div class="btn-group">
+                <button id="confirmSourceBtn" class="green">Сохранить</button>
+                <button id="cancelSourceBtn" class="secondary" style="margin-top:0;">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
